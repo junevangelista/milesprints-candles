@@ -1,0 +1,403 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 14px;
+  
+  /* Elegant color palette - warm, sophisticated tones */
+  --background: #faf9f7;
+  --foreground: #2c2621;
+  --card: #ffffff;
+  --card-foreground: #2c2621;
+  --popover: #ffffff;
+  --popover-foreground: #2c2621;
+  
+  /* Primary - elegant deep burgundy/wine */
+  --primary: #8b3a3a;
+  --primary-foreground: #faf9f7;
+  
+  /* Secondary - warm cream */
+  --secondary: #f5f1eb;
+  --secondary-foreground: #2c2621;
+  
+  /* Muted - soft warm gray */
+  --muted: #f0ede7;
+  --muted-foreground: #6b6356;
+  
+  /* Accent - warm gold */
+  --accent: #d4af37;
+  --accent-foreground: #2c2621;
+  
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: rgba(139, 58, 58, 0.15);
+  --input: transparent;
+  --input-background: #f8f6f1;
+  --switch-background: #e5ddd1;
+  --ring: #8b3a3a;
+  
+  /* Enhanced typography weights */
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  
+  /* Elegant spacing and radius */
+  --radius: 0.75rem;
+  
+  /* Chart colors - warm elegant palette */
+  --chart-1: #8b3a3a;
+  --chart-2: #d4af37;
+  --chart-3: #a0785a;
+  --chart-4: #c49991;
+  --chart-5: #8fbc8f;
+  
+  /* Sidebar */
+  --sidebar: #faf9f7;
+  --sidebar-foreground: #2c2621;
+  --sidebar-primary: #8b3a3a;
+  --sidebar-primary-foreground: #faf9f7;
+  --sidebar-accent: #f5f1eb;
+  --sidebar-accent-foreground: #2c2621;
+  --sidebar-border: rgba(139, 58, 58, 0.15);
+  --sidebar-ring: #8b3a3a;
+  
+  /* Elegant gradients */
+  --gradient-primary: linear-gradient(135deg, #8b3a3a 0%, #a64848 100%);
+  --gradient-secondary: linear-gradient(135deg, #f5f1eb 0%, #ede7da 100%);
+  --gradient-accent: linear-gradient(135deg, #d4af37 0%, #e6c356 100%);
+  
+  /* Elegant shadows */
+  --shadow-elegant: 0 4px 20px rgba(139, 58, 58, 0.08);
+  --shadow-elegant-lg: 0 8px 40px rgba(139, 58, 58, 0.12);
+  --shadow-warm: 0 2px 12px rgba(212, 175, 55, 0.15);
+}
+
+.dark {
+  --background: #1a1612;
+  --foreground: #f5f1eb;
+  --card: #2c2621;
+  --card-foreground: #f5f1eb;
+  --popover: #2c2621;
+  --popover-foreground: #f5f1eb;
+  --primary: #c49991;
+  --primary-foreground: #1a1612;
+  --secondary: #3a342b;
+  --secondary-foreground: #f5f1eb;
+  --muted: #3a342b;
+  --muted-foreground: #a39789;
+  --accent: #e6c356;
+  --accent-foreground: #1a1612;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: rgba(196, 153, 145, 0.2);
+  --input: rgba(196, 153, 145, 0.1);
+  --ring: #c49991;
+  
+  /* Dark mode gradients */
+  --gradient-primary: linear-gradient(135deg, #c49991 0%, #d4a49a 100%);
+  --gradient-secondary: linear-gradient(135deg, #3a342b 0%, #4a423a 100%);
+  --gradient-accent: linear-gradient(135deg, #e6c356 0%, #f2d370 100%);
+  
+  /* Dark mode shadows */
+  --shadow-elegant: 0 4px 20px rgba(0, 0, 0, 0.3);
+  --shadow-elegant-lg: 0 8px 40px rgba(0, 0, 0, 0.4);
+  --shadow-warm: 0 2px 12px rgba(230, 195, 86, 0.2);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-size: var(--font-size);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-feature-settings: 'cv01', 'cv03', 'cv04', 'cv11';
+    letter-spacing: -0.01em;
+  }
+
+  /* Elegant scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--muted);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+  }
+}
+
+/**
+ * Enhanced typography with elegant font pairings
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: var(--font-weight-semibold);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--foreground);
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: var(--font-weight-medium);
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      color: var(--foreground);
+    }
+
+    h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: var(--font-weight-medium);
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      color: var(--foreground);
+    }
+
+    h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.125rem;
+      font-weight: var(--font-weight-semibold);
+      line-height: 1.5;
+      letter-spacing: -0.005em;
+      color: var(--foreground);
+    }
+
+    h5 {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: var(--font-weight-semibold);
+      line-height: 1.5;
+      color: var(--foreground);
+    }
+
+    h6 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: var(--font-weight-semibold);
+      line-height: 1.5;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted-foreground);
+    }
+
+    p {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: var(--font-weight-normal);
+      line-height: 1.7;
+      color: var(--foreground);
+    }
+
+    .lead {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.25rem;
+      font-weight: var(--font-weight-normal);
+      line-height: 1.6;
+      color: var(--muted-foreground);
+    }
+
+    .small {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+      color: var(--muted-foreground);
+    }
+
+    .muted {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+      color: var(--muted-foreground);
+    }
+
+    label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+      color: var(--foreground);
+    }
+
+    button {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9375rem;
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+      letter-spacing: -0.005em;
+    }
+
+    input, textarea, select {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9375rem;
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+      color: var(--foreground);
+    }
+  }
+}
+
+/* Elegant utility classes */
+@layer utilities {
+  .elegant-shadow {
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .elegant-shadow-lg {
+    box-shadow: var(--shadow-elegant-lg);
+  }
+
+  .warm-shadow {
+    box-shadow: var(--shadow-warm);
+  }
+
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-secondary {
+    background: var(--gradient-secondary);
+  }
+
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+
+  .text-elegant {
+    font-family: 'Playfair Display', serif;
+    font-weight: var(--font-weight-medium);
+    letter-spacing: -0.01em;
+  }
+
+  .text-refined {
+    font-family: 'Inter', sans-serif;
+    font-weight: var(--font-weight-medium);
+    letter-spacing: -0.005em;
+  }
+
+  .backdrop-elegant {
+    backdrop-filter: blur(12px) saturate(180%);
+    background-color: rgba(255, 255, 255, 0.85);
+  }
+
+  .dark .backdrop-elegant {
+    background-color: rgba(44, 38, 33, 0.85);
+  }
+
+  .elegant-border {
+    border: 1px solid var(--border);
+  }
+
+  .elegant-divide > * + * {
+    border-top: 1px solid var(--border);
+  }
+
+  .elegant-glow {
+    filter: drop-shadow(0 0 8px rgba(139, 58, 58, 0.3));
+  }
+
+  .warm-glow {
+    filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.4));
+  }
+
+  .text-muted {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-normal);
+    line-height: 1.5;
+    color: var(--muted-foreground);
+  }
+}
+
+/* Enhanced focus styles for accessibility */
+@layer base {
+  button:focus-visible,
+  [role="button"]:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* Smooth transitions for elegant interactions */
+@layer base {
+  * {
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 200ms;
+  }
+
+  button, [role="button"] {
+    transition-property: all;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
